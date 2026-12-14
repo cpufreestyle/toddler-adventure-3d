@@ -1,0 +1,32 @@
+{
+  "name": "toddler-adventure-3d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "ace:serve": "powershell -ExecutionPolicy Bypass -File scripts/start-acestep-server.ps1",
+    "audio:gen": "node scripts/generate-audio-ace.mjs",
+    "audio:sync": "node scripts/sync-audio.mjs",
+    "audio:pipeline": "node scripts/generate-audio-ace.mjs && node scripts/sync-audio.mjs",
+    "models:sync": "node scripts/sync-models.mjs",
+    "build": "node scripts/sync-audio.mjs && node scripts/sync-models.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "vite": "^8.4.2"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "puppeteer-core": "^26.1.0",
+    "sharp": "^0.35.6"
+  },
+  "browserslist": [
+    "chrome >= 76",
+    "edge >= 79",
+    "safari >= 15.4",
+    "firefox >= 103"
+  ]
+}
